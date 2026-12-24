@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un regalo para Mayita</title>
+<meta name="claude:search" content="A Spanish Christmas greeting for a phone. A wrapped gift sits in a snowy red night with pine trees; tapping it blows the lid off and six illustrated note cards come out, to swipe through one by one. A digital Christmas card, tarjeta navideña or gift box surprise.">
+<meta name="theme-color" content="#8f0f28">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#b5162f;--deep:#7c0b22;--pine:#0d5c43;--paper:#fff8ec;--ink:#3d0a15;--gold:#ffc94d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--ink);font:500 18px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+main{position:relative;height:100%;overflow:hidden;background:linear-gradient(var(--deep),#c41f38 62%,#e8606a)}
+.scene,canvas{position:absolute;left:0;width:100%;pointer-events:none}
+.scene{bottom:0;height:66%}
+canvas{top:0;height:100%}
+.lights{position:absolute;top:0;left:50%;width:max(100%,560px);height:84px;transform:translateX(-50%)}
+.lights .b{animation:blink 2.4s infinite alternate}
+@keyframes blink{from{opacity:.55}to{opacity:1}}
+
+.hint{position:absolute;top:15%;left:0;right:0;margin:0;padding:0 24px;text-align:center;color:#fff;font:400 clamp(36px,10.5vw,50px)/1.05 "Grand Hotel",cursive;text-wrap:balance;transition:opacity .3s}
+#gift{position:absolute;left:50%;bottom:7%;width:min(84vw,360px,50vh);margin:0;padding:0;border:0;background:none;cursor:pointer;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .8s cubic-bezier(.3,1.2,.4,1);touch-action:manipulation}
+#gift:focus-visible{outline:4px solid var(--gold);outline-offset:6px;border-radius:16px}
+#gift svg{display:block;width:100%;overflow:visible}
+#gift text{font-family:"Grand Hotel",cursive;fill:var(--red);text-anchor:middle}
+.body{transform-origin:150px 300px;animation:nudge 3.2s infinite}
+@keyframes nudge{0%,72%,100%{transform:none}77%,87%{transform:rotate(-2.5deg)}82%,92%{transform:rotate(2.5deg)}}
+.lid{transform-origin:150px 130px;transition:transform .9s cubic-bezier(.2,.7,.3,1),opacity .4s .5s}
+.rays{opacity:0;transform-origin:150px 130px;transform:scale(.3);transition:opacity .4s,transform .7s}
+.opening .body{animation:shake .14s 5 alternate}
+@keyframes shake{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.opening .hint,.open .hint{opacity:0}
+.open .body{animation:none}
+.open .lid{transform:translate(110px,-300px) rotate(50deg);opacity:0}
+.open .rays{opacity:1;transform:none}
+.open #gift{transform:translate(-50%,58%) scale(.8);pointer-events:none}
+
+#cards{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:12px;padding:62px 0 88px}
+.ready #cards{display:flex}
+#deck{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;height:min(100%,540px);flex:0 1 auto;padding:6px max(9vw,calc(50% - 180px));outline:none}
+#deck::-webkit-scrollbar{display:none}
+#deck article{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;overflow:hidden auto;border-radius:22px;background:var(--paper);box-shadow:0 8px 0 #5c071855;animation:rise .8s cubic-bezier(.2,1.1,.4,1) backwards}
+@keyframes rise{from{transform:translateY(75vh) scale(.3) rotate(-8deg)}}
+article svg{display:block;width:100%;flex:1 1 40%;min-height:110px}
+article div{padding:20px 24px 24px;flex:0 0 auto}
+h2{margin:0 0 8px;font:400 clamp(36px,10.4vw,44px)/1.05 "Grand Hotel",cursive;color:var(--red);text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+nav{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--ink);font-weight:800;flex:none}
+nav span{min-width:84px;padding:9px 0;border-radius:24px;background:var(--paper);text-align:center}
+nav button,.again{font:800 16px Nunito,system-ui,sans-serif;border:0;cursor:pointer;min-height:48px;border-radius:24px}
+nav button{width:48px;background:var(--paper);display:grid;place-items:center}
+nav button:disabled{opacity:.35;cursor:default}
+.again{margin-top:16px;padding:0 22px;background:var(--pine);color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-height:620px){article div{padding:14px 20px 16px}#cards{padding-bottom:50px}h2{font-size:34px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="m">
+  <svg class="scene" id="scene" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <svg class="lights" id="lights" viewBox="0 0 560 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <h1 class="hint">Toca el regalo para abrirlo</h1>
+  <button id="gift" aria-label="Esto es para ti, Mayita. Toca para abrir el regalo">
+    <svg viewBox="0 0 300 310" aria-hidden="true">
+      <defs><linearGradient id="luz" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffd76b"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient></defs>
+      <ellipse cx="160" cy="300" rx="150" ry="12" fill="#c9a5b5"/>
+      <g class="body">
+        <path class="rays" fill="url(#luz)" d="M34 140-60-170H360L266 140z"/>
+        <path fill="#05382a" d="M28 122h244v30H28z"/>
+        <path fill="#0f7353" d="M28 136h244v154a10 10 0 0 1-10 10H38a10 10 0 0 1-10-10z"/>
+        <path fill="#0a5640" d="M216 136h56v154a10 10 0 0 1-10 10h-46z"/>
+        <path fill="#e8354c" d="M130 136h40v164h-40z"/><path fill="#b5162f" d="M160 136h10v164h-10z"/>
+        <g transform="rotate(-3 150 220)">
+          <rect x="47" y="175" width="212" height="96" rx="12" fill="#063d2d"/>
+          <rect x="44" y="170" width="212" height="96" rx="12" fill="#fff8ec"/>
+          <text x="150" y="203" font-size="31">Esto es para ti</text>
+          <text x="150" y="250" font-size="52">Mayita</text>
+        </g>
+        <g class="lid">
+          <path fill="#063d2d" d="M28 136h244v10H28z"/>
+          <rect x="16" y="94" width="268" height="44" rx="8" fill="#14906a"/>
+          <path fill="#0d6c4f" d="M222 94h54a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8h-54z"/>
+          <path fill="#e8354c" d="M128 94h44v44h-44z"/><path fill="#b5162f" d="M161 94h11v44h-11z"/>
+          <path fill="#c41f38" d="M146 88c-22 4-44 20-50 40l20-6 8 16c4-22 14-36 28-46zM154 88c22 4 44 20 50 40l-20-6-8 16c-4-22-14-36-28-46z"/>
+          <path fill="#f04a60" d="M150 84C120 20 60 8 52 44c-6 32 50 48 98 44zM150 84c30-64 90-76 98-40 6 32-50 48-98 44z"/>
+          <path fill="#a01029" d="M146 82C124 44 84 32 78 50c-4 18 34 32 68 32zM154 82c22-38 62-50 68-32 4 18-34 32-68 32z"/>
+          <rect x="132" y="68" width="36" height="32" rx="12" fill="#ff7384"/><path fill="#d32840" d="M156 68a12 12 0 0 1 12 12v8a12 12 0 0 1-12 12c5-8 5-24 0-32z"/>
+        </g>
+      </g>
+    </svg>
+  </button>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <section id="cards" aria-label="Cartitas para Mayita">
+    <div id="deck" tabindex="0" aria-label="Desliza para leer las cartitas"></div>
+    <nav>
+      <button id="prev" aria-label="Cartita anterior"><svg width="22" height="22" fill="none" stroke="#b5162f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4 7 11l7 7"/></svg></button>
+      <span id="count" aria-live="polite"></span>
+      <button id="next" aria-label="Cartita siguiente"><svg width="22" height="22" fill="none" stroke="#b5162f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 7 7-7 7"/></svg></button>
+    </nav>
+  </section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i), m=$('m'), deck=$('deck');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Pino con nieve: x, base, escala, color claro y oscuro */
+const tree=(x,y,s,a,b)=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="#5a2a22" d="M-9-30H9V6H-9z"/>`+
+ [[0,90,110],[-62,72,100],[-122,52,92]].map(([t,w,h])=>`<g transform="translate(0 ${t-20})"><path fill="${a}" d="M0-${h}Q-${w*.35}-35-${w} 0Q0 24 ${w} 0Q${w*.35}-35 0-${h}"/><path fill="${b}" d="M0-${h}Q${w*.35}-35 ${w} 0Q50 11 14 11Q24-40 0-${h}"/><path fill="#fff" d="M0-${h}Q-${w*.2}-${h*.6}-${w*.42}-${h*.36}q${w*.2} 10 ${w*.36}-4q${w*.2} 16 ${w*.44} 2Q${w*.18}-${h*.62} 0-${h}"/></g>`).join('')+'</g>';
+
+$('scene').innerHTML=
+ `<path fill="#d94b5c" d="M0 260Q200 130 420 220T820 190T1200 240V500H0z"/>`+
+ [[90,300,.7],[330,275,.6],[520,262,.5],[690,258,.55],[880,270,.65],[1120,300,.75]].map(t=>tree(...t,'#7d2a3d','#6b2034')).join('')+
+ `<path fill="#f7c9cf" d="M0 330Q260 230 560 300T1200 290V500H0z"/>`+
+ tree(120,390,1.3,'#14805e','#0d5c43')+tree(290,350,.95,'#14805e','#0d5c43')+tree(455,385,1.2,'#14805e','#0d5c43')+tree(762,372,1.35,'#14805e','#0d5c43')+tree(940,350,.9,'#14805e','#0d5c43')+tree(1100,392,1.35,'#14805e','#0d5c43')+
+ `<path fill="#fff" d="M0 400Q300 320 620 375T1200 370V500H0z"/><path fill="#ffe6e6" d="M0 470Q340 400 700 450T1200 440V500H0z"/>`;
+
+const colors=['#ffc94d','#fff8ec','#2fc08e','#ff8b98'];
+$('lights').innerHTML='<path d="M0 8Q140 74 280 24T560 8" fill="none" stroke="#4a0615" stroke-width="3"/>'+
+ [[30,20],[85,37],[140,45],[195,43],[250,34],[305,17],[360,9],[415,3],[470,2],[525,4]].map(([x,y],i)=>`<g class="b" style="animation-delay:-${i*.7}s"><circle cx="${x}" cy="${y+18}" r="17" fill="${colors[i%4]}" opacity=".22"/><path fill="#4a0615" d="M${x-4} ${y}h8v8h-8z"/><path fill="${colors[i%4]}" d="M${x} ${y+7}c13 8 9 23 0 28c-9-5-13-20 0-28"/></g>`).join('');
+
+const heart='M0 38C-70-8-42-58 0-26C42-58 70-8 0 38z', star='M0-52 14-17 52-16 22 8 32 44 0 23-32 44-22 8-52-16-14-17z';
+/* ===== Las cartitas: fondo, dibujo, título y texto ===== */
+const cards=[
+ ['#e8354c',`<path d="M-62-90V-40M62-90V-20" stroke="#7c0b22" stroke-width="3"/><g transform="translate(-62 6)"><rect x="-10" y="-56" width="20" height="16" rx="3" fill="#d99a1c"/><circle r="44" fill="#ffc94d"/><path d="M16-41A44 44 0 0 1 16 41Q38 0 16-41" fill="#e5a62c"/><path d="${heart}" transform="scale(.5)" fill="#b5162f"/></g><g transform="translate(62 26)"><rect x="-10" y="-56" width="20" height="16" rx="3" fill="#d9c6b4"/><circle r="44" fill="#fff8ec"/><path d="M16-41A44 44 0 0 1 16 41Q38 0 16-41" fill="#ecd8c8"/><path d="${heart}" transform="scale(.5)" fill="#0d5c43"/></g>`,
+  'Mayita','Mi segunda mamá y mi madrina, ¡las dos en una sola, jajaja! Esto lo escribí para ti.'],
+ ['#ffb9c1',`<path d="${heart}" transform="translate(5 8) scale(1.55)" fill="#e07c8a"/><path d="${heart}" transform="scale(1.55)" fill="#d3203c"/><path d="M-44-32Q-60-14-44 8" stroke="#ff8b98" stroke-width="9" stroke-linecap="round" fill="none"/>`,
+  'Gracias por todo','Solo quiero decirte que te quiero mucho, Mayita, y darte las gracias por todo.'],
+ ['#0f7353',`<path fill="#063d2d" d="M-52-6h116v72H-52z"/><path fill="#fff8ec" d="M-58-8H58V62H-58z"/><path fill="#ecd8c8" d="M34-8H58V62H34z"/><rect x="-66" y="-30" width="132" height="26" rx="5" fill="#fff"/><path fill="#e8354c" d="M-11-30H11V62H-11zM0-32C-20-76-60-74-54-50C-50-34-22-30 0-32C20-76 60-74 54-50C50-34 22-30 0-32"/>`,
+  'Cada momento es un regalo','Aunque no pasemos mucho tiempo juntos, cada momento a tu lado es un regalo para mí. Porque te quiero demasiado.'],
+ ['#ffc94d',`<g transform="rotate(-6)"><rect x="-76" y="-46" width="160" height="104" rx="8" fill="#d99a1c"/><rect x="-82" y="-52" width="160" height="104" rx="8" fill="#fff8ec"/><path d="M-80 48-12-8M76 48 8-8" stroke="#ecd8c8" stroke-width="4"/><path d="M-82-46Q-2 60 78-46Q74-52 68-52H-72Q-80-52-82-46" fill="#f5e3d2"/><path d="${heart}" transform="translate(-2 6) scale(.5)" fill="#d3203c"/></g>`,
+  'No soy de muchas palabras','Ya sabes que me cuesta decir lo que siento, Mayita. Pero hay algo que sí quiero que sepas…'],
+ ['#8f0f28',`<path d="${star}" transform="translate(4 6) scale(1.5)" fill="#5c0718"/><path d="${star}" transform="scale(1.5)" fill="#ffc94d"/><path d="M0-78 21-25 78-24 33 12 48 66 0 34z" fill="#e5a62c"/><g fill="#fff8ec"><circle cx="-118" cy="-44" r="5"/><circle cx="112" cy="-56" r="4"/><circle cx="126" cy="26" r="6"/><circle cx="-108" cy="48" r="4"/></g>`,
+  'Eres súper importante para mí','Y tenerte en mi vida es de las cosas más bonitas que tengo.'],
+ ['#c41f38',`<path fill="#fff" d="M-400 62Q0 36 400 62V400H-400z"/><g transform="translate(0 74) scale(.72)">${tree(0,0,1,'#14906a','#0d5c43')}<path d="${star}" transform="translate(0 -238) scale(.45)" fill="#ffc94d"/>${[[-30,-150,0],[24,-128,1],[-42,-82,3],[14,-72,0],[54,-24,1],[-14,-22,3],[-58,-18,0]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="9" fill="${colors[c]}"/>`).join('')}</g>`,
+  'Feliz Navidad, Mayita','Te quiero muchísimo, hoy y siempre.<br><button class="again" id="again">Cerrar el regalo</button>']
+];
+deck.innerHTML=cards.map(([bg,art,h,p],i)=>`<article style="animation-delay:${i*.12}s"><svg viewBox="-150 -100 300 200" preserveAspectRatio="xMidYMid meet" style="background:${bg}" aria-hidden="true">${art}</svg><div><h2>${h}</h2><p>${p}</p></div></article>`).join('');
+
+/* Pasar cartitas */
+const items=[...deck.children]; let cur=0;
+const step=()=>items[1].offsetLeft-items[0].offsetLeft;
+const show=()=>{$('count').textContent=`${cur+1} de ${items.length}`;$('prev').disabled=!cur;$('next').disabled=cur==items.length-1};
+const go=i=>deck.scrollTo({left:Math.max(0,Math.min(items.length-1,i))*step(),behavior:still?'auto':'smooth'});
+deck.addEventListener('scroll',()=>{const i=Math.round(deck.scrollLeft/step());if(i!=cur&&items[i]){cur=i;show()}},{passive:true});
+$('prev').onclick=()=>go(cur-1); $('next').onclick=()=>go(cur+1);
+deck.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(cur+d)}});
+show();
+
+/* Nieve y confeti */
+const cv=$('snow'),c=cv.getContext('2d');let W,H,bits=[];
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
+size();addEventListener('resize',()=>{size();if(still)draw(0)});
+const flakes=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,p:Math.random()*6}));
+const draw=k=>{
+ c.clearRect(0,0,W,H);c.fillStyle='#fff';
+ for(const f of flakes){f.y+=k*f.r*.00055;if(f.y>1.02)f.y=-.02;f.p+=k*.015;c.globalAlpha=.4+f.r*.15;c.beginPath();c.arc(f.x*W+Math.sin(f.p)*9,f.y*H,f.r,0,7);c.fill()}
+ c.globalAlpha=1;
+ for(const b of bits){b.x+=b.vx*k;b.y+=b.vy*k;b.vy+=.22*k;b.vx*=.99;b.a+=b.s*k;c.save();c.translate(b.x,b.y);c.rotate(b.a);c.fillStyle=b.c;c.fillRect(-5,-3,10,6*Math.abs(Math.cos(b.a))+1);c.restore()}
+ bits=bits.filter(b=>b.y<H+20);
+};
+let last=0;const loop=t=>{draw(Math.min(3,(t-last)/16.7));last=t;requestAnimationFrame(loop)};
+still?draw(0):requestAnimationFrame(loop);
+
+/* Abrir y cerrar */
+let busy=false;
+$('gift').onclick=()=>{
+ if(busy)return;busy=true;m.classList.add('opening');
+ setTimeout(()=>{
+  m.classList.replace('opening','open');
+  if(!still){const r=$('gift').getBoundingClientRect();for(let i=0;i<90;i++)bits.push({x:r.left+r.width/2,y:r.top+r.height*.4,vx:(Math.random()-.5)*13,vy:-5-Math.random()*12,a:Math.random()*6,s:(Math.random()-.5)*.35,c:colors[i%4]})}
+  setTimeout(()=>{m.classList.add('ready');deck.scrollLeft=0;cur=0;show();deck.focus({preventScroll:true})},still?0:750);
+ },still?0:700);
+};
+$('again').onclick=()=>{m.classList.remove('open','ready');busy=false;$('gift').focus({preventScroll:true})};
+}
+</script>
+</body>
+</html>
